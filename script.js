@@ -157,7 +157,9 @@
   setInterval(renderHours, 60_000);
 
   /* ---------- Menu ---------- */
-  const state = { section: "all", diet: "all", query: "" };
+  // On phones, open the menu on one section instead of all 46 dishes.
+  const isPhone = window.matchMedia("(max-width: 700px)").matches;
+  const state = { section: isPhone ? MENU[0].id : "all", diet: "all", query: "" };
   const tray = new Map(); // key -> { name, price, qty }
 
   const tabs = $("[data-tabs]");
@@ -165,7 +167,7 @@
 
   const allTabs = [{ id: "all", label: "Everything" }, ...MENU.map(({ id, label }) => ({ id, label }))];
   tabs.innerHTML = allTabs.map((t, i) =>
-    `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${i === 0}">${t.label}</button>`
+    `<button class="tab" role="tab" type="button" data-tab="${t.id}" aria-selected="${t.id === state.section}">${t.label}</button>`
   ).join("");
 
   tabs.addEventListener("click", (e) => {
@@ -174,6 +176,7 @@
     state.section = btn.dataset.tab;
     $$("[data-tab]", tabs).forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
     renderMenu();
+    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   });
 
   $("[data-chips]").addEventListener("click", (e) => {
@@ -190,6 +193,11 @@
 
   $("[data-search]").addEventListener("input", (e) => {
     state.query = e.target.value.trim().toLowerCase();
+    // A search looks through the whole menu, not just the open section.
+    if (state.query && state.section !== "all") {
+      state.section = "all";
+      $$("[data-tab]", tabs).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === "all")));
+    }
     renderMenu();
   });
 
