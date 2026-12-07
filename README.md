@@ -5,7 +5,7 @@ A concept website for Moon Coffee & Restaurant, a Bangladeshi café and restaura
 ## Highlights
 - Original visual identity: night sky with a moon that changes phase on scroll, rickshaw-art colours and Nakshi Kantha stitch details, with Bengali headings.
 - Real HTML menu (46 items) with category tabs, search and Veg/Fish/Meat filters, replacing the image and PDF menus.
-- Order tray with a running total and click-to-call.
+- Click-to-call and a fixed quick-action bar on phones (Call, Book, Menu, Directions).
 - Photo gallery with a keyboard-friendly lightbox.
 - Contact section with map, directions, opening hours (today highlighted), live open/closed status in London time and a booking/catering form.
 - Restaurant schema (JSON-LD), Open Graph tags, alt text, skip link and reduced-motion support.

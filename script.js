@@ -1,5 +1,5 @@
 /* Moon Coffee & Restaurant: concept redesign
-   Plain JavaScript, no build step. Renders the menu, gallery, hours, order tray
+   Plain JavaScript, no build step. Renders the menu, gallery, hours
    and contact form from the data below. */
 (() => {
   "use strict";
@@ -160,7 +160,6 @@
   // On phones, open the menu on one section instead of all 46 dishes.
   const isPhone = window.matchMedia("(max-width: 700px)").matches;
   const state = { section: isPhone ? MENU[0].id : "all", diet: "all", query: "" };
-  const tray = new Map(); // key -> { name, price, qty }
 
   const tabs = $("[data-tabs]");
   const grid = $("[data-menu]");
@@ -204,13 +203,11 @@
   const dietLabel = { veg: "Veg", fish: "Fish", meat: "Meat" };
 
   function dishCard(item, section) {
-    const key = `${section.id}:${item.name}`;
-    const added = tray.has(key);
     const priceHtml = item.large
       ? `${money(item.price)}<small>Large ${money(item.large)}</small>`
       : money(item.price);
     return `
-      <button type="button" class="dish ${added ? "is-added" : ""}" style="--accent:${section.accent}" data-key="${escapeHtml(key)}" data-name="${escapeHtml(item.name)}" data-price="${item.price}" aria-label="Add ${escapeHtml(item.name)}, ${money(item.price)}, to your tray">
+      <article class="dish" style="--accent:${section.accent}">
         <span>
           <span class="dish__name">${escapeHtml(item.name)}</span>
           ${item.bn ? `<span class="dish__bn" lang="bn"> · ${item.bn}</span>` : ""}
@@ -220,9 +217,8 @@
         <span class="dish__tag">
           <span class="tag tag--${item.diet}">${dietLabel[item.diet]}</span>
           ${item.star ? `<span class="tag tag--star">Favourite</span>` : ""}
-          <span class="dish__add">${added ? "In your tray ✓" : "+ Add"}</span>
         </span>
-      </button>`;
+      </article>`;
   }
 
   function renderMenu() {
@@ -243,73 +239,6 @@
     grid.innerHTML = count ? html : `<p class="menu__empty">Nothing matches that search. Try “fish”, “chai” or “biryani”.</p>`;
   }
   renderMenu();
-
-  grid.addEventListener("click", (e) => {
-    const card = e.target.closest(".dish");
-    if (!card) return;
-    const { key, name, price } = card.dataset;
-    const line = tray.get(key) || { name, price: Number(price), qty: 0 };
-    line.qty += 1;
-    tray.set(key, line);
-    renderTray();
-    renderMenu();
-  });
-
-  /* ---------- Tray ---------- */
-  const trayEl = $("[data-tray]");
-  const trayBody = $("[data-tray-body]");
-  const trayToggle = $("[data-tray-toggle]");
-
-  function trayText() {
-    const lines = [...tray.values()].map((l) => `${l.qty} x ${l.name} (${money(l.price * l.qty)})`);
-    const total = [...tray.values()].reduce((s, l) => s + l.price * l.qty, 0);
-    return `${lines.join("\n")}\nTotal: ${money(total)}`;
-  }
-
-  function renderTray() {
-    const lines = [...tray.entries()];
-    const count = lines.reduce((s, [, l]) => s + l.qty, 0);
-    const total = lines.reduce((s, [, l]) => s + l.price * l.qty, 0);
-    trayEl.hidden = count === 0;
-    $("[data-tray-count]").textContent = count;
-    $("[data-tray-total]").textContent = money(total);
-    $("[data-tray-list]").innerHTML = lines.map(([key, l]) => `
-      <li>
-        <button type="button" data-dec="${escapeHtml(key)}" aria-label="Remove one ${escapeHtml(l.name)}">−</button>
-        <span>${l.qty} × ${escapeHtml(l.name)}</span>
-        <strong>${money(l.price * l.qty)}</strong>
-      </li>`).join("");
-    if (count === 0) { trayBody.hidden = true; trayToggle.setAttribute("aria-expanded", "false"); }
-  }
-
-  trayToggle.addEventListener("click", () => {
-    const open = trayBody.hidden;
-    trayBody.hidden = !open;
-    trayToggle.setAttribute("aria-expanded", String(open));
-  });
-
-  $("[data-tray-list]").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-dec]");
-    if (!btn) return;
-    const line = tray.get(btn.dataset.dec);
-    if (!line) return;
-    line.qty -= 1;
-    if (line.qty <= 0) tray.delete(btn.dataset.dec);
-    renderTray();
-    renderMenu();
-  });
-
-  $("[data-tray-clear]").addEventListener("click", () => { tray.clear(); renderTray(); renderMenu(); });
-
-  $("[data-tray-copy]").addEventListener("click", async (e) => {
-    try {
-      await navigator.clipboard.writeText(trayText());
-      e.target.textContent = "Copied ✓";
-    } catch {
-      e.target.textContent = "Copy failed";
-    }
-    setTimeout(() => { e.target.textContent = "Copy list"; }, 2000);
-  });
 
   /* ---------- Gallery + lightbox ---------- */
   const gallery = $("[data-gallery]");
