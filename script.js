@@ -79,18 +79,18 @@
 
   // Photos the restaurant already has on its current site.
   const GALLERY = [
-    { src: "storefront.webp", caption: "Our shop on Crescent Road" },
-    { src: "chotpoti.webp", caption: "Chai and something crispy" },
-    { src: "fuchka.webp", caption: "Fuchka" },
-    { src: "rui-fish-curry.webp", caption: "Rui fish curry" },
-    { src: "paratha.webp", caption: "Paratha" },
-    { src: "bhaji.webp", caption: "Fresh from the fryer" },
-    { src: "pabda-fish.webp", caption: "Pabda fish" },
-    { src: "haleem.webp", caption: "Haleem" },
-    { src: "chicken-roast-pilau.webp", caption: "Chicken roast with pilau" },
-    { src: "rupchanda-curry.webp", caption: "Rupchanda curry" },
-    { src: "piyaju.webp", caption: "Piyaju" },
-    { src: "beef-khichuri.webp", caption: "Beef khichuri" },
+    { src: "storefront.webp", w: 768, h: 576, caption: "Our shop on Crescent Road" },
+    { src: "chotpoti.webp", w: 400, h: 400, caption: "Chai and something crispy" },
+    { src: "fuchka.webp", w: 400, h: 300, caption: "Fuchka" },
+    { src: "rui-fish-curry.webp", w: 800, h: 800, caption: "Rui fish curry" },
+    { src: "paratha.webp", w: 400, h: 606, caption: "Paratha" },
+    { src: "bhaji.webp", w: 768, h: 576, caption: "Fresh from the fryer" },
+    { src: "pabda-fish.webp", w: 400, h: 400, caption: "Pabda fish" },
+    { src: "haleem.webp", w: 800, h: 394, caption: "Haleem" },
+    { src: "chicken-roast-pilau.webp", w: 400, h: 400, caption: "Chicken roast with pilau" },
+    { src: "rupchanda-curry.webp", w: 800, h: 394, caption: "Rupchanda curry" },
+    { src: "piyaju.webp", w: 400, h: 300, caption: "Piyaju" },
+    { src: "beef-khichuri.webp", w: 400, h: 400, caption: "Beef khichuri" },
   ];
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -307,7 +307,7 @@
   const gallery = $("[data-gallery]");
   gallery.innerHTML = GALLERY.map((g, i) => `
     <button type="button" data-index="${i}" aria-label="Open photo: ${escapeHtml(g.caption)}">
-      <img src="${UPLOADS}${g.src}" alt="${escapeHtml(g.caption)}" loading="lazy">
+      <img src="${UPLOADS}${g.src}" alt="${escapeHtml(g.caption)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">
       <span>${escapeHtml(g.caption)}</span>
     </button>`).join("");
   $$("img", gallery).forEach(attachFallback);

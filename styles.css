@@ -24,7 +24,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 62px; }
 body {
   margin: 0;
   font-family: var(--body);
@@ -307,7 +307,7 @@ p { margin: 0 0 1em; }
 /* ---------- Visit / contact ---------- */
 .visit {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
-  padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) clamp(4rem, 8vw, 7rem);
   background: linear-gradient(180deg, var(--night-2), var(--night));
   color: var(--cream);
 }
@@ -318,24 +318,25 @@ p { margin: 0 0 1em; }
 .visit__card::before { /* kantha stitch frame */
   content: ""; position: absolute; inset: 12px; border-radius: 20px; border: 2px dashed rgba(255,79,139,.5); pointer-events: none;
 }
-.visit__rows { display: grid; gap: 1.2rem; margin: 1.5rem 0 2rem; }
+.visit__card h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.visit__rows { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin: 1.2rem 0 1.4rem; }
 .row { display: grid; gap: .15rem; }
 .row__label { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .row address { font-style: normal; font-size: 1.15rem; font-weight: 600; }
 .row p { margin: 0; }
-.big-link { font: 800 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--display); text-decoration: none; color: var(--pink); }
-.hours h3 { font-size: 1.3rem; }
+.big-link { font: 800 clamp(1.4rem, 2.4vw, 1.8rem)/1.1 var(--display); text-decoration: none; color: var(--pink); }
+.hours h3 { font-size: 1.15rem; margin-bottom: .3em; }
 .hours table { width: 100%; border-collapse: collapse; }
-.hours td { padding: .45rem 0; border-bottom: 1px dashed rgba(27,21,48,.2); }
+.hours td { padding: .28rem 0; border-bottom: 1px dashed rgba(27,21,48,.2); font-size: .95rem; }
 .hours td:last-child { text-align: right; font-weight: 600; }
 .hours tr.is-today td { color: var(--pink); font-weight: 700; }
 .hours__note { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
 
-.visit__side { display: grid; gap: 1.5rem; grid-template-rows: minmax(260px, 1fr) auto; }
+.visit__side { display: grid; gap: 1.2rem; grid-template-rows: minmax(240px, 1fr) auto; }
 .map { border-radius: 28px; overflow: hidden; border: 3px solid var(--gold); min-height: 260px; background: var(--night-3); }
 .map iframe { width: 100%; height: 100%; min-height: 260px; border: 0; filter: saturate(.9) contrast(1.05); }
 
-.contact-form { background: var(--night-3); border-radius: 28px; padding: clamp(1.4rem, 3vw, 2.2rem); display: grid; gap: .8rem; }
+.contact-form { background: var(--night-3); border-radius: 28px; padding: clamp(1.2rem, 2.5vw, 1.8rem); display: grid; gap: .6rem; }
 .contact-form h3 { font-size: 1.5rem; margin: 0; }
 .contact-form p { margin: 0; opacity: .8; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
@@ -404,6 +405,7 @@ p { margin: 0 0 1em; }
   .sig h3 { font-size: 1.1rem; }
   .sig p { font-size: .85rem; }
   .field-row { grid-template-columns: 1fr; }
+  .visit__rows { grid-template-columns: 1fr; }
   .menu__grid { grid-template-columns: 1fr; }
   .masonry { columns: 2; column-gap: .6rem; }
   .masonry button { margin-bottom: .6rem; }
