@@ -6,7 +6,7 @@
 
   const PHONE_DISPLAY = "020 3015 9278";
   const EMAIL = "info@mooncoffee.co.uk";
-  const UPLOADS = "https://mooncoffee.co.uk/wp-content/uploads/";
+  const UPLOADS = "img/";
 
   // Opening hours, 24h format. Same every day for now: confirm with the owner.
   const HOURS = { open: "09:00", close: "23:00" };
@@ -79,20 +79,18 @@
 
   // Photos the restaurant already has on its current site.
   const GALLERY = [
-    { src: "2025/03/Paratha.jpg", caption: "Paratha" },
-    { src: "2024/03/fuska.jpg", caption: "Fuchka" },
-    { src: "2022/06/3e325a63-b3a1-4c4b-bc8e-262fc3b5faf8.jpg", caption: "Moon Coffee" },
-    { src: "elementor/thumbs/Ruhi-Fish-curry-scaled-r3f3tjjkq3jdsk9qlqx353p9sfzf8qbp9o5y7un2o0.webp", caption: "Rui fish curry" },
-    { src: "2024/03/Piazoo.jpg", caption: "Piyaju" },
-    { src: "elementor/thumbs/pabda_fish-r3f46c4cvhw5dh1s8mjlmk3opw2rde9atth6rtr9uo.jpg", caption: "Pabda fish" },
-    { src: "2022/06/1d00f794-53e6-43ee-9352-20545981dfaa.jpg", caption: "Inside the café" },
-    { src: "elementor/thumbs/Haleem-1-r3f54rxm5e4s4l97zsvt3mqa1go5nolxf3lpjlb3hg.webp", caption: "Haleem" },
-    { src: "2025/03/croissant-witth-cup-of-coffee--1024x640.jpg", caption: "Coffee & croissant" },
-    { src: "elementor/thumbs/rup_chanda-Fish-curry-r3f44l5b10ld51tlb5qw3rhepf1fb6xyfzeqe2yr1g.webp", caption: "Rupchanda curry" },
-    { src: "2023/11/IMG_0867-1024x768.jpg", caption: "From our kitchen" },
-    { src: "elementor/thumbs/Beef-Khichuri-1-r3f54q1sways3x3mfzn9cdpr2cl5yrrsk0nnt8rs80.webp", caption: "Beef khichuri" },
-    { src: "elementor/thumbs/IMG_0857-scaled-r3f3x90it5gd568xap5fiun9zsv0yq6pkug7rj8a00.webp", caption: "Fresh today" },
-    { src: "elementor/thumbs/IMG_0192-scaled-r3f426o0ou7k3h2vhbxx43te9mjedirz99qzgtwvc0.jpeg", caption: "Moon Coffee plate" },
+    { src: "storefront.webp", caption: "Our shop on Crescent Road" },
+    { src: "chotpoti.webp", caption: "Chai and something crispy" },
+    { src: "fuchka.webp", caption: "Fuchka" },
+    { src: "rui-fish-curry.webp", caption: "Rui fish curry" },
+    { src: "paratha.webp", caption: "Paratha" },
+    { src: "bhaji.webp", caption: "Fresh from the fryer" },
+    { src: "pabda-fish.webp", caption: "Pabda fish" },
+    { src: "haleem.webp", caption: "Haleem" },
+    { src: "chicken-roast-pilau.webp", caption: "Chicken roast with pilau" },
+    { src: "rupchanda-curry.webp", caption: "Rupchanda curry" },
+    { src: "piyaju.webp", caption: "Piyaju" },
+    { src: "beef-khichuri.webp", caption: "Beef khichuri" },
   ];
 
   const $ = (sel, root = document) => root.querySelector(sel);

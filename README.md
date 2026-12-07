@@ -14,7 +14,7 @@ A concept website for Moon Coffee & Restaurant, a Bangladeshi café and restaura
 Plain HTML, CSS and JavaScript. No build step: open `index.html` or deploy to any static host (GitHub Pages, Vercel, Netlify).
 
 ## Notes
-Photos are loaded from the restaurant's current website. Menu prices come from their March 2022 menu and must be confirmed with the owner before going live.
+Photos are the restaurant's own, taken from its current website. A few look like stock images and should be replaced with real photos before launch. Menu prices come from their March 2022 menu and must be confirmed with the owner before going live.
 
 ---
 Concept by [Natan Souza](https://github.com/natansouza-dev). Not affiliated with the restaurant.

@@ -243,8 +243,8 @@ p { margin: 0 0 1em; }
 }
 .story__media { position: relative; }
 .story__media img, .story__media .img-fallback {
-  width: 100%; aspect-ratio: 4/5; object-fit: cover;
-  border-radius: 999px 999px var(--radius) var(--radius); /* arch, like a village doorway */
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  border-radius: 240px 240px var(--radius) var(--radius); /* arch, like a village doorway */
   border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--green);
 }
 .stamp {
